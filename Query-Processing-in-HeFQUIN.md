@@ -21,7 +21,7 @@ Physical query plans are captured by the `PhysicalPlan` interface and, exactly a
 
 The main interface for the operators in this case is the `PhysicalOperator` interface. In contrast to the logical operators, each type of physical operator has a concrete algorithm for producing its output from its input(s). This algorithm is captured in the form of an `ExecutableOperator` that can be obtained via the `createExecOp` method of the `PhysicalOperator` interface and that will be used when creating an executable plan (see below).
 
-While, in principle, there does not need to be a direct mapping between the physical operators and the logical operators for they are used, in HeFQUIN at the moment we only have physical operators that map directly to one of the logical operators (which we have captured by intorducing the sub-interface called 'PhysicalOperatorForLogicalOperator`).
+While, in principle, there does not need to be a direct mapping between the physical operators and the logical operators for they are used, in HeFQUIN at the moment we only have physical operators that map directly to one of the logical operators (which we have captured by means of a sub-interface called 'PhysicalOperatorForLogicalOperator`).
 TODO
 
 # Executable Plans
