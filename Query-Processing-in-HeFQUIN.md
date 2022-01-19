@@ -16,6 +16,12 @@ Additionally, logical plans may have subplans where each of them represents a lo
 
 
 # Physical Plans and Query Optimization
+
+Physical query plans are captured by the `PhysicalPlan` interface and, exactly as described for the logical plans, each physical plan has a root operator and may have subplans.
+
+The main interface for the operators in this case is the `PhysicalOperator` interface. In contrast to the logical operators, each type of physical operator has a concrete algorithm for producing its output from its input(s). This algorithm is captured in the form of an `ExecutableOperator` that can be obtained via the `createExecOp` method of the `PhysicalOperator` interface and that will be used when creating an executable plan (see below).
+
+While, in principle, there does not need to be a direct mapping between the physical operators and the logical operators for they are used, in HeFQUIN at the moment we only have physical operators that map directly to one of the logical operators (as is captured by the sub-interface called 'PhysicalOperatorForLogicalOperator`).
 TODO
 
 # Executable Plans
