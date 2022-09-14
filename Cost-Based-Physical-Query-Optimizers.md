@@ -1,3 +1,5 @@
+(TODO: extend the description of this page; e.g., describe the cost model and what "join optimizer" means in particular) 
+
 HeFQUIN comes with several cost-based query optimizer for its physical plans. The relevant source code can be found in the [se.liu.ida.hefquin.engine.queryproc.impl.poptimizer](https://github.com/LiUSemWeb/HeFQUIN/tree/main/src/main/java/se/liu/ida/hefquin/engine/queryproc/impl/poptimizer) package and its sub-packages.
 
 Specifically, we currently have the following physical optimizers:
