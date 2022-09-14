@@ -1,0 +1,5 @@
+The physical operators of HeFQUIN can be found the [se.liu.ida.hefquin.engine.queryplan.physical.impl](https://github.com/LiUSemWeb/HeFQUIN/tree/main/src/main/java/se/liu/ida/hefquin/engine/queryplan/physical/impl) package and include:
+* [hash join](https://github.com/LiUSemWeb/HeFQUIN/blob/main/src/main/java/se/liu/ida/hefquin/engine/queryplan/physical/impl/PhysicalOpHashJoin.java),
+* [symmetric hash join (SHJ)](https://github.com/LiUSemWeb/HeFQUIN/blob/main/src/main/java/se/liu/ida/hefquin/engine/queryplan/physical/impl/PhysicalOpSymmetricHashJoin.java),
+* [request-based nested-loops join (NLJ)](https://github.com/LiUSemWeb/HeFQUIN/blob/main/src/main/java/se/liu/ida/hefquin/engine/queryplan/physical/impl/PhysicalOpIndexNestedLoopsJoin.java),
+* several variations of bind joins (brTPF-based, UNION-based, FILTER-based, VALUES-based).
