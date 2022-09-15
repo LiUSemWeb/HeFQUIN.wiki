@@ -10,9 +10,9 @@ The query processor passes the given query to its query planner (`QueryPlanner`)
 
 # Logical Plans and Source Assignments
 
-Logical query plans are captured by the `LogicalPlan` interface.
+Logical query plans are captured by the `LogicalPlan` interface and consist of [logical operators](https://github.com/LiUSemWeb/HeFQUIN/wiki/Logical-Operators).
 
-Each such logical plan has a root operator, which can be one of the operators defined by our FedQPL language (see our [FedQPL paper](http://olafhartig.de/files/ChengHartig_FedQPL_iiWAS2020_Extended.pdf) for the details). The main interface for these operators is called `LogicalOperator` and the relevant classes are `LogicalOpRequest`, `LogicalOpTPAdd`, `LogicalOpBGPAdd`, `LogicalOpJoin`, `LogicalOpUnion`, `LogicalOpMultiwayJoin`, and `LogicalOpMultiwayUnion` (the latter two represent operators to join/union multiple inputs, not just two).
+Each such logical plan has a root operator, which can be one of the operators defined by our FedQPL language (see our [FedQPL paper](http://olafhartig.de/files/ChengHartig_FedQPL_iiWAS2020_Extended.pdf) for the details). The main interface for these operators is called `LogicalOperator` and some of implementing classes are `LogicalOpRequest`, `LogicalOpTPAdd`, `LogicalOpBGPAdd`, `LogicalOpJoin`, `LogicalOpUnion`, `LogicalOpMultiwayJoin`, and `LogicalOpMultiwayUnion` (the latter two represent operators to join/union multiple inputs, not just two).
 
 Additionally, logical plans may have subplans where each of them represents a logical plan to produce the intermediate result that is one of the inputs to the root operator. Consequently, the number of subplans that a logical plan has depends on the arity of the root operator and, thus, we distinguish the following subtypes of the `LogicalPlan` interface: `LogicalPlanWithNullaryRoot`, `LogicalPlanWithUnaryRoot`, `LogicalPlanWithBinaryRoot`, and `LogicalPlanWithNaryRoot`.
 
