@@ -33,3 +33,11 @@ Assuming the build process completes without errors, you can now execute the hel
 ```
 java -cp target/HeFQUIN-0.0.1-SNAPSHOT.jar se.liu.ida.hefquin.hello
 ```
+Similarly, you can execute the command line tool for executing queries using HeFQUIN. For instance, to execute the example query of an example federation issue the following command.
+```
+java -cp target/HeFQUIN-0.0.1-SNAPSHOT.jar se.liu.ida.hefquin.cli.RunQueryWithoutSrcSel --federationDescription=ExampleFederation.ttl --query=ExampleQuery.rq
+```
+Notice the two arguments with which the command line tool is invoked: `--federationDescription` is used to specify a file that contains an RDF description of the federation to be queried, and `--query` specifies the file that contains the query to be executed. To see the list of other possible arguments for the command line tool you may execute the tool using the `--help` argument as follows.
+```
+java -cp target/HeFQUIN-0.0.1-SNAPSHOT.jar se.liu.ida.hefquin.cli.RunQueryWithoutSrcSel --help
+```
