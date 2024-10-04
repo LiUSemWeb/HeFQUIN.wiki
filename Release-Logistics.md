@@ -66,16 +66,16 @@ git push --set-upstream origin snapshot/v1.0.1-SNAPSHOT
 11. In the GitHub UI, open a PR for the snapshot-version branch and ensure that it is merged into `main`.
 
 ##  Docker Image and Maven Library Publishing
-o enhance the integration and deployment processes, both a Maven library and a Docker image are automatically built and published with each new release.
+To enhance the integration and deployment processes, both a Maven library and a Docker image are automatically built and published with each new release. The corresponding GitHub Actions are specified in ??? (for the Maven libraries) and in [.github/workflows/docker.yml](https://github.com/LiUSemWeb/HeFQUIN/blob/main/.github/workflows/docker.yml) (for the Docker images).
 
 ### Docker image
-Docker images are hosted on GitHub Container Registry (`ghcr.io`), making it easy to pull the latest version. For example:
+The Docker images are hosted on GitHub Container Registry (`ghcr.io`), making it easy to pull the latest version. For example:
 ```bash
 docker pull ghcr.io/liusemweb/hefquin:latest
 ```
 
 ### Maven library
-Maven libraries are hosted on GitHub Packages at `https://maven.pkg.github.com/LiUSemWeb/HeFQUIN`. To use these libraries in your Maven project, include the following configuration in your `pom.xml`:
+The Maven libraries are hosted on GitHub Packages at `https://maven.pkg.github.com/LiUSemWeb/HeFQUIN`. To use these libraries in your Maven project, include the following configuration in your `pom.xml`:
 
 ```xml
 <repositories>
