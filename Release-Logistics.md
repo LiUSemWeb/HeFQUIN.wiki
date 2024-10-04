@@ -35,26 +35,35 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### Changed
 - Refactored the query optimization algorithm.
 ```
-5. Open a PR for the release branch and ensure that it is merged into `main`:
+5. Tag and push the release branch to GitHub:
 ```bash
 git tag -a v1.0.0 -m "Release version v1.0.0"
 git push origin v1.0.0
 ```
-6. Pull the latest changes from `main` and prepare the binaries:
+6. In the GitHub UI, open a PR for the release branch and ensure that it is merged into `main`.
+7. Pull the latest changes from `main` and prepare the binaries:
 ```bash
 git checkout main
 git pull 
 mvn clean package && mvn package -pl hefquin-service -P build-war -am
 ```
-7. Prepare the distribution (`dist/`) folder:
+8. Prepare the distribution (`dist/`) folder:
 ```bash
 mkdir -p ./dist/libs
 cp ./hefquin-cli/target/hefquin-cli-1.0.0.jar ./dist/libs
 cp -r ./bin ./dist && cp -r ./bat ./dist
 zip -r dist.zip ./dist
 ```
-8. In the GitHub UI, go to the `Releases` section and click `Draft a new release`. Use the version number as the release title (e.g., v1.0.0) and include the relevant parts of the changelog as the release notes. Attach the following binaries: `hefquin-service/target/hefquin-service-1.0.0.war` and `dist.zip`.
-
+9. In the GitHub UI, go to the `Releases` section and click `Draft a new release`. Use the version number as the release title (e.g., v1.0.0) and include the relevant parts of the changelog as the release notes. Attach the following binaries: `hefquin-service/target/hefquin-service-1.0.0.war` and `dist.zip`.
+10. Increase the version number beyond the version of the release.
+```bash
+git checkout -b snapshot/v1.0.1-SNAPSHOT
+mvn versions:set -DnewVersion=1.0.1-SNAPSHOT -DgenerateBackupPoms=false
+git add **/pom.xml
+git commit -m "bump up version beyond v1.0.0"
+git push --set-upstream origin snapshot/v1.0.1-SNAPSHOT
+```
+11. In the GitHub UI, open a PR for the snapshot-version branch and ensure that it is merged into `main`.
 
 ##  Docker Image and Maven Library Publishing
 o enhance the integration and deployment processes, both a Maven library and a Docker image are automatically built and published with each new release.
