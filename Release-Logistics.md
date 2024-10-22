@@ -74,20 +74,118 @@ The Docker images are hosted on GitHub Container Registry (`ghcr.io`), making it
 docker pull ghcr.io/liusemweb/hefquin:latest
 ```
 
-### Maven library
-The Maven libraries are hosted on GitHub Packages at `https://maven.pkg.github.com/LiUSemWeb/HeFQUIN`. To use these libraries in your Maven project, include the following configuration in your `pom.xml`:
+## Publish to Maven Central
 
-```xml
-<repositories>
-    <repository>
-        <id>github</id>
-        <url>https://maven.pkg.github.com/LiUSemWeb/HeFQUIN</url>
-    </repository>
-</repositories>
+- Create an account at https://central.sonatype.com/
+- Verify a namespace (e.g. io.github.liusemweb)
+- Install GPG (GNU Privacy Guard) (see [details](https://gist.github.com/troyfontaine/18c9146295168ee9ca2b30c00bd1b41e?permalink_comment_id=3660126))
+:
+```bash
+# Linux
+sudo apt update
+sudo apt install gnupg
 
-<dependency>
-    <groupId>se.liu.ida.hefquin</groupId>
-    <artifactId>hefquin-engine</artifactId>
-    <version>1.0.0</version>
-</dependency>
+# Mac
+# install
+brew install gnupg pinentry-mac
+# make dir and change permissions
+mkdir ~/.gnupg
+chmod 700 ~/.gnupg
+# restart gpg-agent
+killall gpg-agent
+# fixes issue with asking for passphrase securely
+echo "pinentry-program $(brew --prefix)/bin/pinentry-mac" > ~/.gnupg/gpg-agent.conf
 ```
+
+It may also be necessary to add `export GPG_TTY=$(tty)` to `~/.bash_profile` and source it:
+```bash
+source ~/.bash_profile
+```
+
+- Generate GPG key and publish it to a keyserver:
+```bash
+gpg --gen-key
+
+gpg --list-keys
+pub   rsa3072 2021-06-23 [SC] [expires: 2023-06-23]
+      CA925CD6C9E8D064FF05B4728190C4130ABA0F98
+uid           [ultimate] Central Repo Test <central@example.com>
+sub   rsa3072 2021-06-23 [E] [expires: 2023-06-23]
+
+gpg --keyserver hkp://keyserver.ubuntu.com --send-keys CA925CD6C9E8D064FF05B4728190C4130ABA0F98
+```
+
+- Generate a portal token for publishing. Go to https://central.sonatype.com/account and click the button to generate a user token. Add the server settings shown to your `~/.m2/settings.xml` file:
+```xml
+<settings>
+  ...
+  <server>
+    <id>central</id>
+    <username>...</username>
+    <password>...</password>
+  </server>
+  ...
+</settings>
+```
+If `settings.xml` doesn't exist, you need to create it.
+
+- You should now be ready to publish using the Maven Plugin. The following `pom.xml` will generate Javadoc, create sources attachments, handle GPG signing, create the bundles, and generate the checksum files:
+```xml
+<build>
+  <plugins>
+    <plugin>
+      <groupId>org.sonatype.central</groupId>
+      <artifactId>central-publishing-maven-plugin</artifactId>
+      <version>0.6.0</version>
+      <extensions>true</extensions>
+      <configuration>
+        <publishingServerId>central</publishingServerId>
+      </configuration>
+    </plugin>
+
+    <plugin>
+      <groupId>org.apache.maven.plugins</groupId>
+      <artifactId>maven-gpg-plugin</artifactId>
+      <version>1.5</version>
+      <executions>
+        <execution>
+          <id>sign-artifacts</id>
+          <phase>verify</phase>
+          <goals>
+            <goal>sign</goal>
+          </goals>
+        </execution>
+      </executions>
+    </plugin>
+
+    <plugin>
+      <groupId>org.apache.maven.plugins</groupId>
+      <artifactId>maven-source-plugin</artifactId>
+      <version>2.2.1</version>
+      <executions>
+        <execution>
+          <id>attach-sources</id>
+          <goals>
+            <goal>jar-no-fork</goal>
+          </goals>
+        </execution>
+      </executions>
+    </plugin>
+
+    <plugin>
+      <groupId>org.apache.maven.plugins</groupId>
+      <artifactId>maven-javadoc-plugin</artifactId>
+      <version>2.9.1</version>
+      <executions>
+        <execution>
+          <id>attach-javadocs</id>
+          <goals>
+            <goal>jar</goal>
+          </goals>
+        </execution>
+      </executions>
+    </plugin>
+  </plugins>
+</build>
+```
+- Run `mvn deploy`. Once the process succeeds, visit your account at https://central.sonatype.com/ and click the button to publish or drop. Publishing generally takes 10-30 minutes but can sometimes take several hours.
