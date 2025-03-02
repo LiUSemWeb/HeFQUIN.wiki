@@ -6,19 +6,24 @@ General development work is performed on feature branches, which are merged in t
 When preparing for a new release, follow the steps below. All release branches should follow the pattern `release/major.minor.patch` and are **feature frozen** — only minor bug fixes are allowed.
 
 1. Merge all PRs that should be part of the new release. Ensure that no critical features are left out.
-2. Create and switch to a new release branch, following the naming convention `release/<version>`:
+2. Set temporary variables that specify the version number of the release and the next version to be used after the release (these variables are used in the shell commands in the next steps).
 ```bash
-git checkout -b release/1.0.0
-git push --set-upstream origin release/1.0.0
+export RELEASE_VERSION=1.0.0  # <-- change this to the version number of the release
+export NEXT_VERSION=1.0.1  # <-- change this to the next version number to be used after the release
 ```
-3. Update the version number on the release branch:
+3. Create and switch to a new release branch, following the naming convention `release/<version>`:
 ```bash
-mvn versions:set -DnewVersion=1.0.0 -DgenerateBackupPoms=false
+git checkout -b release/${RELEASE_VERSION}
+git push --set-upstream origin release/${RELEASE_VERSION}
+```
+4. Update the version number on the release branch:
+```bash
+mvn versions:set -DnewVersion=${RELEASE_VERSION} -DgenerateBackupPoms=false
 git add **/pom.xml
-git commit -m "bump up version to 1.0.0"
+git commit -m "bump up version to "${RELEASE_VERSION}
 git push
 ```
-4. Review and update `CHANGELOG.md` in the root directory based on the merged PRs since the last release. Note that the changelogs are intended for humans, not machines, and the same types of changes should be grouped. Changes should be grouped by type (e.g., Added, Changed, Fixed), using the [Keep a Changelog](http://keepachangelog.com/) format. Example:
+5. Review and update `CHANGELOG.md` in the root directory based on the merged PRs since the last release. Note that the changelogs are intended for humans, not machines, and the same types of changes should be grouped. Changes should be grouped by type (e.g., Added, Changed, Fixed), using the [Keep a Changelog](http://keepachangelog.com/) format. Example:
 ```markdown
 # Changelog
 All notable changes to this project will be documented in this file.
@@ -35,33 +40,33 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### Changed
 - Refactored the query optimization algorithm.
 ```
-5. Tag and push the release branch to GitHub:
+6. Tag and push the release branch to GitHub:
 ```bash
-git tag -a 1.0.0 -m "Release version 1.0.0"
-git push origin 1.0.0
+git tag -a ${RELEASE_VERSION} -m "Release version "${RELEASE_VERSION}
+git push origin ${RELEASE_VERSION}
 ```
-6. In the GitHub UI, open a PR for the release branch and ensure that it is merged into `main`.
-7. Pull the latest changes from `main` and prepare the binaries:
+7. In the GitHub UI, open a PR for the release branch and ensure that it is merged into `main`.
+8. Pull the latest changes from `main` and prepare the binaries:
 ```bash
 git checkout main
 git pull 
 mvn clean package && mvn package -pl hefquin-service -P build-war -am
 ```
-8. Prepare the distribution (`dist/`) folder:
+9. Prepare the distribution (`dist/`) folder:
 ```bash
 mkdir -p ./dist/libs
-cp ./hefquin-cli/target/hefquin-cli-1.0.0.jar ./dist/libs
+cp ./hefquin-cli/target/hefquin-cli-${RELEASE_VERSION}.jar ./dist/libs
 cp -r ./bin ./dist && cp -r ./bat ./dist
 zip -r dist.zip ./dist
 ```
 9. In the GitHub UI, go to the `Releases` section and click `Draft a new release`. Use the version number as the release title (e.g., 1.0.0) and include the relevant parts of the changelog as the release notes. Attach the following binaries: `hefquin-service/target/hefquin-service-1.0.0.war` and `dist.zip`.
 10. Increase the version number beyond the version of the release.
 ```bash
-git checkout -b snapshot/1.0.1-SNAPSHOT
-mvn versions:set -DnewVersion=1.0.1-SNAPSHOT -DgenerateBackupPoms=false
+git checkout -b snapshot/${NEXT_VERSION}-SNAPSHOT
+mvn versions:set -DnewVersion=${NEXT_VERSION}-SNAPSHOT -DgenerateBackupPoms=false
 git add **/pom.xml
-git commit -m "bump up version beyond 1.0.0"
-git push --set-upstream origin snapshot/1.0.1-SNAPSHOT
+git commit -m "bump up version beyond "${RELEASE_VERSION}
+git push --set-upstream origin snapshot/${NEXT_VERSION}-SNAPSHOT
 ```
 11. In the GitHub UI, open a PR for the snapshot-version branch and ensure that it is merged into `main`.
 
