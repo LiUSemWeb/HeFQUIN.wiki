@@ -19,7 +19,7 @@ git push --set-upstream origin release/${RELEASE_VERSION}
 4. Update the version number on the release branch:
 ```bash
 mvn versions:set -DnewVersion=${RELEASE_VERSION} -DgenerateBackupPoms=false
-git add **/pom.xml
+git add pom.xml */pom.xml
 git commit -m "bump up version to "${RELEASE_VERSION}
 git push
 ```
