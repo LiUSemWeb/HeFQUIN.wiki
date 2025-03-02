@@ -56,21 +56,28 @@ mvn clean package && mvn package -pl hefquin-service -P build-war -am
 9. Prepare the distribution folder:
 ```bash
 mkdir -p ./HeFQUIN-${RELEASE_VERSION}/libs
-cp ./hefquin-cli/target/hefquin-cli-${RELEASE_VERSION}.jar ./HeFQUIN-${RELEASE_VERSION}/libs
-cp -r ./bin ./HeFQUIN-${RELEASE_VERSION}/ && cp -r ./bat ./HeFQUIN-${RELEASE_VERSION}/
+cp ./hefquin-cli/target/hefquin-cli-${RELEASE_VERSION}.jar ./HeFQUIN-${RELEASE_VERSION}/libs/
+cp -r ./bin ./HeFQUIN-${RELEASE_VERSION}/
+cp -r ./bat ./HeFQUIN-${RELEASE_VERSION}/
 zip -r HeFQUIN-${RELEASE_VERSION}.zip ./HeFQUIN-${RELEASE_VERSION}
-rm -f ./HeFQUIN-${RELEASE_VERSION}/
+rm -rf ./HeFQUIN-${RELEASE_VERSION}
 ```
-9. In the GitHub UI, go to the `Releases` section and click `Draft a new release`. Use the version number as the release title (e.g., 1.0.0) and include the relevant parts of the changelog as the release notes. Attach the following binaries: `hefquin-service/target/hefquin-service-1.0.0.war` and `HeFQUIN-1.0.0.zip`.
+9. In the GitHub UI, go to the `Releases` section and click `Create a new release`. Use the version number as the release title (e.g., 1.0.0) and include the relevant parts of the changelog as the release notes. Attach the following binaries: `hefquin-service/target/hefquin-service-1.0.0.war` and `HeFQUIN-1.0.0.zip`.
 10. Increase the version number beyond the version of the release.
 ```bash
 git checkout -b snapshot/${NEXT_VERSION}-SNAPSHOT
 mvn versions:set -DnewVersion=${NEXT_VERSION}-SNAPSHOT -DgenerateBackupPoms=false
-git add **/pom.xml
+git add pom.xml */pom.xml
 git commit -m "bump up version beyond "${RELEASE_VERSION}
 git push --set-upstream origin snapshot/${NEXT_VERSION}-SNAPSHOT
 ```
-11. In the GitHub UI, open a PR for the snapshot-version branch and ensure that it is merged into `main`.
+11. In the GitHub UI, open a PR for the snapshot-version branch, ensure that it is merged into `main`, and delete the snapshot-version branch after merging.
+12. Pull the latest changes from `main` and delete the snapshot-version branch locally:
+```bash
+git checkout main
+git pull
+git branch -d snapshot/${NEXT_VERSION}-SNAPSHOT
+```
 
 ##  Docker Image and Maven Library Publishing
 To enhance the integration and deployment processes, both a Maven library and a Docker image are automatically built and published with each new release. The corresponding GitHub Actions are specified in ??? (for the Maven libraries) and in [.github/workflows/docker.yml](https://github.com/LiUSemWeb/HeFQUIN/blob/main/.github/workflows/docker.yml) (for the Docker images).
