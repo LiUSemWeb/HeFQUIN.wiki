@@ -45,21 +45,23 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 git tag -a ${RELEASE_VERSION} -m "Release version "${RELEASE_VERSION}
 git push origin ${RELEASE_VERSION}
 ```
-7. In the GitHub UI, open a PR for the release branch and ensure that it is merged into `main`.
-8. Pull the latest changes from `main` and prepare the binaries:
+7. In the GitHub UI, open a PR for the release branch, ensure that it is merged into `main`, and delete the release branch after merging.
+8. Pull the latest changes from `main`, delete the release branch locally, and prepare the binaries:
 ```bash
 git checkout main
-git pull 
+git pull
+git branch -d release/${RELEASE_VERSION}
 mvn clean package && mvn package -pl hefquin-service -P build-war -am
 ```
-9. Prepare the distribution (`dist/`) folder:
+9. Prepare the distribution folder:
 ```bash
-mkdir -p ./dist/libs
-cp ./hefquin-cli/target/hefquin-cli-${RELEASE_VERSION}.jar ./dist/libs
-cp -r ./bin ./dist && cp -r ./bat ./dist
-zip -r dist.zip ./dist
+mkdir -p ./HeFQUIN-${RELEASE_VERSION}/libs
+cp ./hefquin-cli/target/hefquin-cli-${RELEASE_VERSION}.jar ./HeFQUIN-${RELEASE_VERSION}/libs
+cp -r ./bin ./HeFQUIN-${RELEASE_VERSION}/ && cp -r ./bat ./HeFQUIN-${RELEASE_VERSION}/
+zip -r HeFQUIN-${RELEASE_VERSION}.zip ./HeFQUIN-${RELEASE_VERSION}
+rm -f ./HeFQUIN-${RELEASE_VERSION}/
 ```
-9. In the GitHub UI, go to the `Releases` section and click `Draft a new release`. Use the version number as the release title (e.g., 1.0.0) and include the relevant parts of the changelog as the release notes. Attach the following binaries: `hefquin-service/target/hefquin-service-1.0.0.war` and `dist.zip`.
+9. In the GitHub UI, go to the `Releases` section and click `Draft a new release`. Use the version number as the release title (e.g., 1.0.0) and include the relevant parts of the changelog as the release notes. Attach the following binaries: `hefquin-service/target/hefquin-service-1.0.0.war` and `HeFQUIN-1.0.0.zip`.
 10. Increase the version number beyond the version of the release.
 ```bash
 git checkout -b snapshot/${NEXT_VERSION}-SNAPSHOT
