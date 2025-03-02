@@ -8,14 +8,14 @@ When preparing for a new release, follow the steps below. All release branches s
 1. Merge all PRs that should be part of the new release. Ensure that no critical features are left out.
 2. Create and switch to a new release branch, following the naming convention `release/<version>`:
 ```bash
-git checkout -b release/v1.0.0
-git push --set-upstream origin release/v1.0.0
+git checkout -b release/1.0.0
+git push --set-upstream origin release/1.0.0
 ```
 3. Update the version number on the release branch:
 ```bash
 mvn versions:set -DnewVersion=1.0.0 -DgenerateBackupPoms=false
 git add **/pom.xml
-git commit -m "bump up version to v1.0.0"
+git commit -m "bump up version to 1.0.0"
 git push
 ```
 4. Review and update `CHANGELOG.md` in the root directory based on the merged PRs since the last release. Note that the changelogs are intended for humans, not machines, and the same types of changes should be grouped. Changes should be grouped by type (e.g., Added, Changed, Fixed), using the [Keep a Changelog](http://keepachangelog.com/) format. Example:
@@ -30,15 +30,15 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### Added
 - Support for operator y.
 
-## [v1.0.0] - 2024-10-03
+## [1.0.0] - 2024-10-03
 
 ### Changed
 - Refactored the query optimization algorithm.
 ```
 5. Tag and push the release branch to GitHub:
 ```bash
-git tag -a v1.0.0 -m "Release version v1.0.0"
-git push origin v1.0.0
+git tag -a 1.0.0 -m "Release version 1.0.0"
+git push origin 1.0.0
 ```
 6. In the GitHub UI, open a PR for the release branch and ensure that it is merged into `main`.
 7. Pull the latest changes from `main` and prepare the binaries:
@@ -54,14 +54,14 @@ cp ./hefquin-cli/target/hefquin-cli-1.0.0.jar ./dist/libs
 cp -r ./bin ./dist && cp -r ./bat ./dist
 zip -r dist.zip ./dist
 ```
-9. In the GitHub UI, go to the `Releases` section and click `Draft a new release`. Use the version number as the release title (e.g., v1.0.0) and include the relevant parts of the changelog as the release notes. Attach the following binaries: `hefquin-service/target/hefquin-service-1.0.0.war` and `dist.zip`.
+9. In the GitHub UI, go to the `Releases` section and click `Draft a new release`. Use the version number as the release title (e.g., 1.0.0) and include the relevant parts of the changelog as the release notes. Attach the following binaries: `hefquin-service/target/hefquin-service-1.0.0.war` and `dist.zip`.
 10. Increase the version number beyond the version of the release.
 ```bash
-git checkout -b snapshot/v1.0.1-SNAPSHOT
+git checkout -b snapshot/1.0.1-SNAPSHOT
 mvn versions:set -DnewVersion=1.0.1-SNAPSHOT -DgenerateBackupPoms=false
 git add **/pom.xml
-git commit -m "bump up version beyond v1.0.0"
-git push --set-upstream origin snapshot/v1.0.1-SNAPSHOT
+git commit -m "bump up version beyond 1.0.0"
+git push --set-upstream origin snapshot/1.0.1-SNAPSHOT
 ```
 11. In the GitHub UI, open a PR for the snapshot-version branch and ensure that it is merged into `main`.
 
