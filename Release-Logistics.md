@@ -79,11 +79,10 @@ git pull
 git branch -d snapshot/${NEXT_VERSION}-SNAPSHOT
 ```
 
-##  Docker Image and Maven Library Publishing
-To enhance the integration and deployment processes, both a Maven library and a Docker image are automatically built and published with each new release. The corresponding GitHub Actions are specified in ??? (for the Maven libraries) and in [.github/workflows/docker.yml](https://github.com/LiUSemWeb/HeFQUIN/blob/main/.github/workflows/docker.yml) (for the Docker images).
+##  Publish Docker Image
+A Docker image (`latest`) is automatically pushed on when a new version is `published` (see latest container under [packages](https://github.com/LiUSemWeb/HeFQUIN/pkgs/container/hefquin)). The corresponding GitHub Action is specified in a [workflow file](.github/workflows/docker.yml](https://github.com/LiUSemWeb/HeFQUIN/blob/main/.github/workflows/docker.yml).
 
-### Docker image
-The Docker images are hosted on GitHub Container Registry (`ghcr.io`), making it easy to pull the latest version. For example:
+The Docker images are hosted in the GitHub Container Registry (`ghcr.io`), making it easy to pull the latest version. For example:
 ```bash
 docker pull ghcr.io/liusemweb/hefquin:latest
 ```
