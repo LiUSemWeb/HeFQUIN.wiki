@@ -80,12 +80,14 @@ git branch -d snapshot/${NEXT_VERSION}-SNAPSHOT
 ```
 
 ##  Publish Docker Image
-A Docker image (`latest`) is automatically pushed on when a new version is `published` (see latest container under [packages](https://github.com/LiUSemWeb/HeFQUIN/pkgs/container/hefquin)). The corresponding GitHub Action is specified in a [workflow file](.github/workflows/docker.yml](https://github.com/LiUSemWeb/HeFQUIN/blob/main/.github/workflows/docker.yml).
+A Docker image (`latest`) is automatically pushed to the GitHub Container Registry (`ghcr.io`) when a new release is published as per step 9 above. You can check whether it is there by looking at https://github.com/LiUSemWeb/HeFQUIN/pkgs/container/hefquin. 
 
-The Docker images are hosted in the GitHub Container Registry (`ghcr.io`), making it easy to pull the latest version. For example:
+This Docker image can then be pulled easily by the following command:
 ```bash
 docker pull ghcr.io/liusemweb/hefquin:latest
 ```
+
+The GitHub Action that automatically pushes the image to the registry when a new release is made is specified in the workflow file [.github/workflows/docker.yml](https://github.com/LiUSemWeb/HeFQUIN/blob/main/.github/workflows/docker.yml).
 
 ## Publish to Maven Central
 
