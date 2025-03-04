@@ -87,7 +87,7 @@ git branch -d snapshot/${NEXT_VERSION}-SNAPSHOT
 ```
 
 ##  Publish Docker Image
-A Docker image (`latest`) is automatically pushed to the GitHub Container Registry (`ghcr.io`) when a new release is published as per step 9 above. You can check whether it is there by looking at https://github.com/LiUSemWeb/HeFQUIN/pkgs/container/hefquin. 
+A Docker image (`latest`) is automatically pushed to the GitHub Container Registry (`ghcr.io`) when a new release is published as per step 11 above. You can check whether it is there by looking at https://github.com/LiUSemWeb/HeFQUIN/pkgs/container/hefquin. 
 
 This Docker image can then be pulled easily by the following command:
 ```bash
