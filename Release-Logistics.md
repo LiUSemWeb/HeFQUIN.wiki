@@ -16,14 +16,7 @@ export NEXT_VERSION=1.0.1  # <-- change this to the next version number to be us
 git checkout -b release/${RELEASE_VERSION}
 git push --set-upstream origin release/${RELEASE_VERSION}
 ```
-4. Update the version number on the release branch:
-```bash
-mvn versions:set -DnewVersion=${RELEASE_VERSION} -DgenerateBackupPoms=false
-git add pom.xml */pom.xml
-git commit -m "bump up version to "${RELEASE_VERSION}
-git push
-```
-5. Review and update `CHANGELOG.md` in the root directory based on the merged PRs since the last release. Note that the changelogs are intended for humans, not machines, and the same types of changes should be grouped. Changes should be grouped by type (e.g., Added, Changed, Fixed), using the [Keep a Changelog](http://keepachangelog.com/) format. Example:
+4. Review and update `CHANGELOG.md` in the root directory based on the merged PRs since the last release. Note that the changelogs are intended for humans, not machines, and the same types of changes should be grouped. Changes should be grouped by type (e.g., Added, Changed, Fixed), using the [Keep a Changelog](http://keepachangelog.com/) format. Example:
 ```markdown
 # Changelog
 All notable changes to this project will be documented in this file.
@@ -39,6 +32,13 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 - Refactored the query optimization algorithm.
+```
+5. Update the version number on the release branch:
+```bash
+mvn versions:set -DnewVersion=${RELEASE_VERSION} -DgenerateBackupPoms=false
+git add pom.xml */pom.xml
+git commit -m "bump up version to "${RELEASE_VERSION}
+git push
 ```
 6. Tag and push the release branch to GitHub:
 ```bash
