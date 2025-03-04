@@ -62,13 +62,13 @@ cp -r ./bat ./HeFQUIN-${RELEASE_VERSION}/
 zip -r HeFQUIN-${RELEASE_VERSION}.zip ./HeFQUIN-${RELEASE_VERSION}
 rm -rf ./HeFQUIN-${RELEASE_VERSION}
 ```
-10. Push the new version to Maven Central by running the following command. Once this process succeeds, you may have to visit your account at https://central.sonatype.com/ to confirm. Yet, publishing can sometimes take several hours (but usually only takes a few minutes). So, before checking, perform the following step and we come back to checking in the step after that.
+10. Push the new version to Maven Central by running the following command. Once this process succeeds, you may have to visit your account at https://central.sonatype.com/ to confirm by clicking 'Publish' for the "deployment". Yet, publishing can sometimes take several hours (but usually only takes a few minutes). So, before checking, perform the following step and we come back to checking in the step after that.
 ```bash
 mvn deploy
 ```
 11. Create the release in GitHub. To this end, go to the `Releases` section and click [`Create a new release`](https://github.com/LiUSemWeb/HeFQUIN/releases/new). Use the version number as the release title (e.g., 1.0.0) and include the relevant parts of the changelog as the release notes. Attach the following binaries: `hefquin-service/target/hefquin-service-1.0.0.war` and `HeFQUIN-1.0.0.zip`.
 
-12. Now go to the account at https://central.sonatype.com/ and check that the new version has been published there. 
+12. Now go to the account at https://central.sonatype.com/ and check that the new version has been published there. Also, check at https://central.sonatype.com/search?q=hefquin
 
 13. Increase the version number beyond the version of the release.
 ```bash
