@@ -62,15 +62,15 @@ cp -r ./bat ./HeFQUIN-${RELEASE_VERSION}/
 zip -r HeFQUIN-${RELEASE_VERSION}.zip ./HeFQUIN-${RELEASE_VERSION}
 rm -rf ./HeFQUIN-${RELEASE_VERSION}
 ```
-9. In the GitHub UI, go to the `Releases` section and click `Create a new release`. Use the version number as the release title (e.g., 1.0.0) and include the relevant parts of the changelog as the release notes. Attach the following binaries: `hefquin-service/target/hefquin-service-1.0.0.war` and `HeFQUIN-1.0.0.zip`.
-
-10. Publish the new version to Maven Central:
+10. Push the new version to Maven Central by running the following command. Once this process succeeds, you may have to visit your account at https://central.sonatype.com/ to confirm. Yet, publishing can sometimes take several hours (but usually only takes a few minutes). So, before checking, perform the following step and we come back to checking in the step after that.
 ```bash
 mvn deploy
 ```
-Once the process succeeds, you may have to visit your account at https://central.sonatype.com/ to confirm. Publishing can sometimes take several hours but usually only takes a few minutes.
+11. Create the release in GitHub. To this end, go to the `Releases` section and click [`Create a new release`](https://github.com/LiUSemWeb/HeFQUIN/releases/new). Use the version number as the release title (e.g., 1.0.0) and include the relevant parts of the changelog as the release notes. Attach the following binaries: `hefquin-service/target/hefquin-service-1.0.0.war` and `HeFQUIN-1.0.0.zip`.
 
-11. Increase the version number beyond the version of the release.
+12. Now go to the account at https://central.sonatype.com/ and check that the new version has been published there. 
+
+13. Increase the version number beyond the version of the release.
 ```bash
 git checkout -b snapshot/${NEXT_VERSION}-SNAPSHOT
 mvn versions:set -DnewVersion=${NEXT_VERSION}-SNAPSHOT -DgenerateBackupPoms=false
@@ -78,8 +78,8 @@ git add pom.xml */pom.xml
 git commit -m "bump up version beyond ${RELEASE_VERSION}"
 git push --set-upstream origin snapshot/${NEXT_VERSION}-SNAPSHOT
 ```
-12. In the GitHub UI, open a PR for the snapshot-version branch, ensure that it is merged into `main`, and delete the snapshot-version branch after merging.
-13. Pull the latest changes from `main` and delete the snapshot-version branch locally:
+14. In the GitHub UI, open a PR for the snapshot-version branch, ensure that it is merged into `main`, and delete the snapshot-version branch after merging.
+15. Pull the latest changes from `main` and delete the snapshot-version branch locally:
 ```bash
 git checkout main
 git pull
