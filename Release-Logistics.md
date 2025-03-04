@@ -63,16 +63,23 @@ zip -r HeFQUIN-${RELEASE_VERSION}.zip ./HeFQUIN-${RELEASE_VERSION}
 rm -rf ./HeFQUIN-${RELEASE_VERSION}
 ```
 9. In the GitHub UI, go to the `Releases` section and click `Create a new release`. Use the version number as the release title (e.g., 1.0.0) and include the relevant parts of the changelog as the release notes. Attach the following binaries: `hefquin-service/target/hefquin-service-1.0.0.war` and `HeFQUIN-1.0.0.zip`.
-10. Increase the version number beyond the version of the release.
+
+10. Publish the new version to Maven Central:
+```bash
+mvn deploy
+```
+Once the process succeeds, you may have to visit your account at https://central.sonatype.com/ to confirm. Publishing can sometimes take several hours but usually only takes a few minutes.
+
+11. Increase the version number beyond the version of the release.
 ```bash
 git checkout -b snapshot/${NEXT_VERSION}-SNAPSHOT
 mvn versions:set -DnewVersion=${NEXT_VERSION}-SNAPSHOT -DgenerateBackupPoms=false
 git add pom.xml */pom.xml
-git commit -m "bump up version beyond "${RELEASE_VERSION}
+git commit -m "bump up version beyond ${RELEASE_VERSION}"
 git push --set-upstream origin snapshot/${NEXT_VERSION}-SNAPSHOT
 ```
-11. In the GitHub UI, open a PR for the snapshot-version branch, ensure that it is merged into `main`, and delete the snapshot-version branch after merging.
-12. Pull the latest changes from `main` and delete the snapshot-version branch locally:
+12. In the GitHub UI, open a PR for the snapshot-version branch, ensure that it is merged into `main`, and delete the snapshot-version branch after merging.
+13. Pull the latest changes from `main` and delete the snapshot-version branch locally:
 ```bash
 git checkout main
 git pull
@@ -143,63 +150,4 @@ gpg --keyserver hkp://keyserver.ubuntu.com --send-keys CA925CD6C9E8D064FF05B4728
 </settings>
 ```
 
-- You should now be ready to publish using the Maven Plugin. The following `pom.xml` will generate Javadoc, create sources attachments, handle GPG signing, create the bundles, and generate the checksum files:
-```xml
-<build>
-  <plugins>
-    <plugin>
-      <groupId>org.sonatype.central</groupId>
-      <artifactId>central-publishing-maven-plugin</artifactId>
-      <version>0.6.0</version>
-      <extensions>true</extensions>
-      <configuration>
-        <publishingServerId>central</publishingServerId>
-      </configuration>
-    </plugin>
-
-    <plugin>
-      <groupId>org.apache.maven.plugins</groupId>
-      <artifactId>maven-gpg-plugin</artifactId>
-      <version>1.5</version>
-      <executions>
-        <execution>
-          <id>sign-artifacts</id>
-          <phase>verify</phase>
-          <goals>
-            <goal>sign</goal>
-          </goals>
-        </execution>
-      </executions>
-    </plugin>
-
-    <plugin>
-      <groupId>org.apache.maven.plugins</groupId>
-      <artifactId>maven-source-plugin</artifactId>
-      <version>2.2.1</version>
-      <executions>
-        <execution>
-          <id>attach-sources</id>
-          <goals>
-            <goal>jar-no-fork</goal>
-          </goals>
-        </execution>
-      </executions>
-    </plugin>
-
-    <plugin>
-      <groupId>org.apache.maven.plugins</groupId>
-      <artifactId>maven-javadoc-plugin</artifactId>
-      <version>2.9.1</version>
-      <executions>
-        <execution>
-          <id>attach-javadocs</id>
-          <goals>
-            <goal>jar</goal>
-          </goals>
-        </execution>
-      </executions>
-    </plugin>
-  </plugins>
-</build>
-```
-- Run `mvn deploy`. Once the process succeeds, visit your account at https://central.sonatype.com/ and click the button to publish or drop. Publishing generally takes 10-30 minutes but can sometimes take several hours.
+- You should now be ready to publish using the Maven Plugin. The root `pom.xml` will generate Javadoc, create sources attachments, handle GPG signing, create the bundles, and generate the checksum files on `mvn deploy`.
