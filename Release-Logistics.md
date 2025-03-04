@@ -130,19 +130,18 @@ sub   rsa3072 2021-06-23 [E] [expires: 2023-06-23]
 gpg --keyserver hkp://keyserver.ubuntu.com --send-keys CA925CD6C9E8D064FF05B4728190C4130ABA0F98
 ```
 
-- Generate a portal token for publishing. Go to https://central.sonatype.com/account and click the button to generate a user token. Add the server settings shown to your `~/.m2/settings.xml` file:
+- Generate a portal token for publishing. Go to https://central.sonatype.com/account and click the button to generate a user token. Add the server settings shown to your `~/.m2/settings.xml` file. If `settings.xml` doesn't exist, you need to create it:
 ```xml
 <settings>
-  ...
-  <server>
-    <id>central</id>
-    <username>...</username>
-    <password>...</password>
-  </server>
-  ...
+  <servers>
+    <server>
+      <id>central</id>
+      <username>...</username>
+      <password>...</password>
+    </server>
+  </servers>
 </settings>
 ```
-If `settings.xml` doesn't exist, you need to create it.
 
 - You should now be ready to publish using the Maven Plugin. The following `pom.xml` will generate Javadoc, create sources attachments, handle GPG signing, create the bundles, and generate the checksum files:
 ```xml
